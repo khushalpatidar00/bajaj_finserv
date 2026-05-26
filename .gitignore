@@ -1,0 +1,23 @@
+# Node modules
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
+out/
+
+# PDF files
+*.pdf
+MERN_Assessment (5).pdf
+
+# System files
+.DS_Store
+Thumbs.db
+.gemini/
