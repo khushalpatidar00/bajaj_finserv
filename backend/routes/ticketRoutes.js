@@ -124,6 +124,46 @@ router.get('/', async (req, res) => {
 });
 
 /**
+ * @route   GET /tickets/stats
+ * @desc    Get aggregate ticket statistics
+ */
+router.get('/stats', async (req, res) => {
+  try {
+    const allTickets = await Ticket.find({});
+    
+    // Initialize stats
+    const stats = {
+      statusCounts: { open: 0, in_progress: 0, resolved: 0, closed: 0 },
+      priorityCounts: { low: 0, medium: 0, high: 0, urgent: 0 },
+      slaBreachedOpenCount: 0
+    };
+
+    allTickets.forEach(ticket => {
+      // 1. Status Counts
+      if (stats.statusCounts[ticket.status] !== undefined) {
+        stats.statusCounts[ticket.status]++;
+      }
+      
+      // 2. Priority Counts
+      if (stats.priorityCounts[ticket.priority] !== undefined) {
+        stats.priorityCounts[ticket.priority]++;
+      }
+
+      // 3. SLA Breached Open Count
+      const isOpenOrInProgress = ticket.status === 'open' || ticket.status === 'in_progress';
+      if (isOpenOrInProgress && ticket.slaBreached) {
+        stats.slaBreachedOpenCount++;
+      }
+    });
+
+    return res.status(200).json({ success: true, data: stats });
+  } catch (error) {
+    console.error('Stats generation failed:', error);
+    return res.status(500).json({ success: false, error: 'Server Error' });
+  }
+});
+
+/**
  * @route   PATCH /tickets/:id
  * @desc    Update ticket status with transition rules enforcement
  */
@@ -193,46 +233,6 @@ router.delete('/:id', async (req, res) => {
     }
     return res.status(200).json({ success: true, data: {} });
   } catch (error) {
-    return res.status(500).json({ success: false, error: 'Server Error' });
-  }
-});
-
-/**
- * @route   GET /tickets/stats
- * @desc    Get aggregate ticket statistics
- */
-router.get('/stats', async (req, res) => {
-  try {
-    const allTickets = await Ticket.find({});
-    
-    // Initialize stats
-    const stats = {
-      statusCounts: { open: 0, in_progress: 0, resolved: 0, closed: 0 },
-      priorityCounts: { low: 0, medium: 0, high: 0, urgent: 0 },
-      slaBreachedOpenCount: 0
-    };
-
-    allTickets.forEach(ticket => {
-      // 1. Status Counts
-      if (stats.statusCounts[ticket.status] !== undefined) {
-        stats.statusCounts[ticket.status]++;
-      }
-      
-      // 2. Priority Counts
-      if (stats.priorityCounts[ticket.priority] !== undefined) {
-        stats.priorityCounts[ticket.priority]++;
-      }
-
-      // 3. SLA Breached Open Count
-      const isOpenOrInProgress = ticket.status === 'open' || ticket.status === 'in_progress';
-      if (isOpenOrInProgress && ticket.slaBreached) {
-        stats.slaBreachedOpenCount++;
-      }
-    });
-
-    return res.status(200).json({ success: true, data: stats });
-  } catch (error) {
-    console.error('Stats generation failed:', error);
     return res.status(500).json({ success: false, error: 'Server Error' });
   }
 });
