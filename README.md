@@ -6,8 +6,8 @@ DeskFlow is a real-time, interactive MERN stack Kanban application built to mana
 
 ## 🚀 Live Links
 
-- **Deployed Frontend URL:** `https://deskflow-frontend.vercel.app` (Substitute with actual)
-- **Deployed Backend URL:** `https://deskflow-backend-56be.onrender.com`
+- **Deployed Frontend URL:** `https://frontend-five-delta-98.vercel.app`
+- **Deployed Backend URL:** `https://deskflow-backend-56be.onrender.com` (Or your custom Render Web Service URL)
 - **GitHub Repository:** `https://github.com/khushalpatidar00/bajaj_finserv`
 
 ---
@@ -72,14 +72,26 @@ npm run dev
 
 ## 📦 Deployment Instructions
 
-### Backend (Render / Railway)
-1. Set up a Web Service on Render / Railway pointing to the `backend/` subdirectory.
-2. Configure Environment Variables: `MONGO_URI` and `PORT`.
-3. Set Start Command: `npm start`.
+### One-Click Backend Deployment (Render)
 
-### Frontend (Vercel)
+You can deploy the backend to Render instantly with one click using the button below:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/khushalpatidar00/bajaj_finserv)
+
+1. Click the **Deploy to Render** button above.
+2. In the Render page, fill in the **MONGO_URI** environment variable with your MongoDB Atlas connection string:
+   `mongodb+srv://patidarkhushal00_db_user:gYiQkki2LBhl6HHs@cluster0.26dal5j.mongodb.net/deskflow?retryWrites=true&w=majority`
+3. Click **Apply** / **Create Web Service**.
+
+### Manual Backend Deployment
+1. Set up a Web Service on Render pointing to the `backend/` subdirectory.
+2. Configure Environment Variables: `MONGO_URI`, `PORT=5000`, and `NODE_ENV=production`.
+3. Set Build Command: `npm install` and Start Command: `npm start`.
+
+### Frontend Deployment (Vercel)
 1. Link your GitHub repository to Vercel.
-2. Select the `frontend/` directory as root directory.
-3. Configure Framework Preset to **Vite**.
-4. Set Build Command: `npm run build` and Output Directory: `dist`.
-5. Set `VITE_API_URL` environment variable to your deployed Backend URL.
+2. Select the `frontend/` directory as the root directory.
+3. Configure the Framework Preset to **Vite**.
+4. Set the Build Command: `npm run build` and Output Directory: `dist`.
+5. Set the `VITE_API_URL` environment variable to your deployed Backend URL.
+6. Click **Deploy**.
